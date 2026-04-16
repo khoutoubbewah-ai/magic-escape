@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment 4: The Magic Escape</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="page">
+        <header class="hero">
+            <p class="eyebrow">Intro to Media Applications</p>
+            <h1>Assignment 4: The Magic Escape</h1>
+            <p class="hero-text">
+                You are trapped in a dungeon where JavaScript works like magic. Complete four spells to escape.
+            </p>
+        </header>
+
+        <main>
+            <section class="card">
+                <h2>Purpose</h2>
+                <p>
+                    This assignment practices core beginner JavaScript skills: selecting elements, changing styles,
+                    updating content, responding to clicks, and using asynchronous code with <code>fetch()</code>.
+                </p>
+            </section>
+
+            <section class="card">
+                <h2>Scenario</h2>
+                <p>
+                    A prison gate blocks your way, a hidden scroll holds an exit code, a corridor door must be
+                    unlocked, and an ancient map must be summoned from a distant API. Each completed spell moves you
+                    closer to freedom.
+                </p>
+            </section>
+
+            <section class="card">
+                <h2>Before You Start</h2>
+                <ul class="info-list">
+                    <li>Open this page in a browser to test the assignment.</li>
+                    <li>Each spell has a visible result area that shows what the JavaScript changes.</li>
+                    <li>The progress tracker updates as each spell is completed.</li>
+                    <li>You can use the browser console for debugging if needed.</li>
+                    <li>This project is self-contained and does not depend on external grading code.</li>
+                    <li>If the API cannot be reached, the page shows an error message instead of breaking.</li>
+                </ul>
+            </section>
+
+            <section class="card progress-card">
+                <h2>Progress</h2>
+                <p id="progressText">0 of 4 spells completed</p>
+                <div class="progress-bar" aria-hidden="true">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2>Four Spells</h2>
+
+                <article class="spell-section" id="spell1Section">
+                    <h3>Spell I: Vanish the Iron Gate</h3>
+                    <p>
+                        Use <code>document.getElementById()</code> and set <code>style.display = "none"</code> to make
+                        the prison gate disappear.
+                    </p>
+                    <div class="spell-display">
+                        <div class="gate-area">
+                            <div id="prisonGate" class="gate">🚪</div>
+                            <p class="status-text">The iron gate stands in your path.</p>
+                        </div>
+                    </div>
+                    <button id="castSpell1" class="spell-button">Cast Spell I</button>
+                    <p id="spell1Feedback" class="feedback"></p>
+                </article>
+
+                <article class="spell-section" id="spell2Section">
+                    <h3>Spell II: Read the Guard's Secret Scroll</h3>
+                    <p>
+                        Reveal the hidden exit code by changing the scroll element with
+                        <code>innerHTML</code> and turning the text gold.
+                    </p>
+                    <div class="spell-display">
+                        <div class="scroll">
+                            <p class="label">Guard's Scroll</p>
+                            <p id="secretMessage">[ The scroll appears blank... ]</p>
+                        </div>
+                    </div>
+                    <button id="castSpell2" class="spell-button">Cast Spell II</button>
+                    <p id="spell2Feedback" class="feedback"></p>
+                </article>
+
+                <article class="spell-section" id="spell3Section">
+                    <h3>Spell III: Unlock the Corridor Door</h3>
+                    <p>
+                        Add a click listener that toggles the door's <code>unlocked</code> class, changes the door
+                        visual, and updates the status text every time it is clicked.
+                    </p>
+                    <div class="spell-display">
+                        <div id="corridorDoor" class="door" role="button" tabindex="0" aria-label="Corridor door">🔒</div>
+                        <p id="doorStatus" class="status-text">LOCKED</p>
+                    </div>
+                    <button id="castSpell3" class="spell-button">Cast Spell III</button>
+                    <p id="spell3Feedback" class="feedback"></p>
+                </article>
+
+                <article class="spell-section" id="spell4Section">
+                    <h3>Spell IV: Summon the Ancient Map</h3>
+                    <p>
+                        Use an <code>async</code> function called <code>summonMap()</code> with <code>fetch()</code>,
+                        <code>await</code>, a loading state, and <code>try/catch</code> error handling.
+                    </p>
+                    <div class="spell-display">
+                        <div id="mapContainer" class="map-box">[ The ancient map has not yet appeared... ]</div>
+                    </div>
+                    <p id="spell4Feedback" class="feedback"></p>
+                </article>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
